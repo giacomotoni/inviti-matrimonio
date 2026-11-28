@@ -1,6 +1,6 @@
 # Wedding site
 
-A single static page for guests, in Italian. Clean ivory design with decoration borrowed from an illuminated manuscript (ivy vines with gold trefoils, an interlaced-squares ornament). It opens as a green velvet book tied with a silver cord: scrolling unties it and opens the cover onto the decorated first page. Then: countdown, schedule of the day, venues, gifts (with copyable IBAN), RSVP and FAQ.
+A single static page for guests, in Italian. Clean ivory design with decoration borrowed from an illuminated manuscript (ivy vines with gold trefoils, an interlaced-squares ornament). It opens with a sealed envelope: scrolling down breaks the seal, opens the flap and slides the invitation out. Then: countdown, schedule of the day, venues, gifts (with copyable IBAN), RSVP and FAQ.
 
 No build step, no dependencies: just `index.html`, `styles.css`, `app.js` and `content.js`.
 

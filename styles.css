@@ -100,11 +100,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .topbar:not(.scrolled) .nav { display: none; }
 }
 
-/* ── Intro: the velvet book ──────────────────────────── */
-.intro { position: relative; height: 270vh; }
+/* ── Intro: the envelope ─────────────────────────────── */
+.intro { position: relative; height: 330vh; }
 .intro-stage {
-  --untie: 0;
-  --open: 0;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -128,175 +126,117 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes drift { to { transform: translate(4vmax, 3vmax) scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .hero-bg span { animation: none; } }
 
-.book-wrap { perspective: 2400px; }
-.book {
-  --w: min(84vw, 25rem, 58svh);
-  --shift: 0px;
+.env {
+  --flap: 0;
+  --seal: 0;
+  --rise: 0;
+  --drop: 0;
+  --env-paper: #e3e9da;
+  --env-shade: #d3dcc8;
+  --env-inside: #f3f5ee;
   position: relative;
-  width: var(--w);
-  aspect-ratio: 0.72;
-  transform-style: preserve-3d;
-  transform: translateX(calc(var(--open) * var(--shift)));
+  width: min(86vw, 30rem);
+  aspect-ratio: 1.45;
+  margin-top: 12vh;
+  transform: translateY(calc(var(--drop) * -12vh));
 }
-/* On wide screens the open book is shown as a full spread, centred */
-@media (min-width: 760px) { .book { --shift: calc(var(--w) / 2); } }
-
-/* The first page */
-.folio {
+/* the three envelope pieces fall away together at the end */
+.env-back,
+.env-pocket,
+.env-flap,
+.seal {
+  transform: translateY(calc(var(--drop) * 75vh));
+  opacity: calc(1 - var(--drop) * 1.3);
+}
+.env-back {
   position: absolute;
   inset: 0;
-  container-type: inline-size;
-  overflow: hidden;
-  border-radius: 2px 4px 4px 2px;
-  background: linear-gradient(100deg, #f1ead9, #fdf9ef 12%, #fcf8ee 85%, #f1e9d6);
-  box-shadow:
-    inset 0 0 30px rgb(140 110 60 / 0.1),
-    2px 2px 0 #f0e8d6,
-    4px 4px 0 #e3d9c3,
-    6px 6px 0 #f0e8d6,
-    0 30px 50px -18px rgb(46 45 42 / 0.4);
-}
-.folio-vine-top {
-  position: absolute;
-  top: 3cqw;
-  left: 4cqw;
-  right: 4cqw;
-  height: 12cqw;
-  background: var(--vine-h) left center / auto 100% repeat-x;
-}
-.folio-vine-left {
-  position: absolute;
-  top: 6cqw;
-  bottom: 4cqw;
-  left: 3cqw;
-  width: 12cqw;
-  background: var(--vine-v) center top / 100% auto repeat-y;
-}
-.folio-quatrefoil {
-  position: absolute;
-  left: 0;
-  top: 58%;
-  width: 21cqw;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.12));
-}
-.folio-text {
-  position: absolute;
-  inset: 18cqw 7cqw 7cqw 20cqw;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 3cqw;
-  text-align: center;
-}
-.folio .kicker { font-size: 3.1cqw; }
-.folio .names {
-  display: grid;
-  justify-items: center;
-  font-size: 15cqw;
-  line-height: 0.95;
-}
-.folio .names .amp { font-size: 0.55em; line-height: 1.35; }
-.folio .vine { width: 54cqw; }
-.folio-date { font: italic 400 5.6cqw/1.25 var(--serif); }
-.folio-date::first-letter { text-transform: uppercase; }
-.folio-place { font-size: 3cqw; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
-
-/* The cover, hinged on the left */
-.cover {
-  position: absolute;
-  top: -1.6%;
-  bottom: -1.6%;
-  left: -1%;
-  right: -3%;
-  transform-origin: 0 50%;
-  transform-style: preserve-3d;
-  transform: translateZ(1px) rotateY(calc(var(--open) * -178deg));
-}
-.cover-front,
-.cover-back {
-  position: absolute;
-  inset: 0;
-  border-radius: 3px 8px 8px 3px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.cover-front {
-  background:
-    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 1.5px) 0 0 / 3px 3px,
-    radial-gradient(ellipse at 35% 25%, #6e8463, #4f5e44 60%, #3f4b36);
-  box-shadow:
-    inset 7px 0 10px -5px rgb(0 0 0 / 0.45),
-    inset 0 0 0 1px rgb(255 255 255 / 0.06),
-    0 30px 50px -18px rgb(46 45 42 / 0.5);
-}
-.cover-tooling {
-  position: absolute;
-  inset: 8%;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 1.2rem;
-  border: 1px solid rgb(230 205 140 / 0.7);
-  outline: 1px solid rgb(230 205 140 / 0.4);
-  outline-offset: 6px;
-  border-radius: 2px;
-}
-.cover-vine { width: 62%; opacity: 0.9; }
-.cover-vine * { stroke: #e6cd8c; }
-.cover-vine path:not([fill="none"]),
-.cover-vine circle,
-.cover-vine rect { fill: #e6cd8c; }
-.cover-vine.flip { transform: scaleY(-1); }
-.cover-mono {
-  font: italic 500 clamp(3.4rem, 17vw, 5rem)/1 var(--serif);
-  color: #ead39a;
-  text-shadow: 0 1px 0 rgb(0 0 0 / 0.4);
-}
-.cover-mono span { margin: 0 0.08em; }
-.cover-date { font-size: 0.78rem; letter-spacing: 0.32em; color: rgb(234 211 154 / 0.85); }
-.cover-back {
-  transform: rotateY(180deg);
-  background: linear-gradient(80deg, #efe8d8, #f8f3e7 85%, #e9e0cc);
-  box-shadow: inset 0 0 0 0.7rem var(--sage-deep), inset 0 0 0 calc(0.7rem + 1px) rgb(0 0 0 / 0.2);
-}
-
-/* The silver cord, tied in a bow */
-.cord {
-  position: absolute;
-  top: -6%;
-  bottom: -6%;
-  right: 11%;
-  width: 9px;
+  z-index: 1;
   border-radius: 6px;
-  background: repeating-linear-gradient(170deg, #f4f6f7 0 5px, #b9c0c4 5px 7px, #e3e7e9 7px 11px, #a7aeb3 11px 12px);
-  box-shadow: 1px 2px 4px rgb(0 0 0 / 0.35);
-  transform: translateZ(3px) translateX(calc(var(--untie) * 45vw)) rotate(calc(var(--untie) * 16deg));
-  opacity: calc(1 - var(--untie));
+  background: var(--env-shade);
+  box-shadow: 0 30px 60px -30px rgb(46 45 42 / 0.35), 0 8px 20px -10px rgb(46 45 42 / 0.18);
 }
-.cord-knot {
+.env-pocket {
   position: absolute;
-  top: 48%;
-  left: 50%;
-  width: 18px;
-  height: 16px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #fff, #c3cacd 60%, #8f979c);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.35);
+  inset: 0;
+  z-index: 3;
+  border-radius: 6px;
+  background: linear-gradient(170deg, var(--env-paper), #dbe2d0);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
 }
-.cord-knot::before,
-.cord-knot::after {
+.env-pocket svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.env-pocket path { fill: none; stroke: rgb(79 94 68 / 0.18); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.env-flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 62%;
+  z-index: 4;
+  background: linear-gradient(180deg, #dde4d3, var(--env-paper));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transform: translateY(calc(var(--drop) * 75vh)) perspective(900px) rotateX(calc(var(--flap) * 180deg));
+  filter: drop-shadow(0 2px 2px rgb(46 45 42 / 0.08));
+}
+.env.open .env-flap { z-index: 0; background: var(--env-inside); }
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(3.4rem, 13vw, 4.4rem);
+  aspect-ratio: 1;
+  margin: calc(clamp(3.4rem, 13vw, 4.4rem) / -2) 0 0 calc(clamp(3.4rem, 13vw, 4.4rem) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d6b77a, var(--gold) 55%, #9a7a42);
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.18), inset 0 0 0 5px rgb(0 0 0 / 0.06), 0 4px 10px -2px rgb(46 45 42 / 0.35);
+  color: #fffaf0;
+  font: italic 500 clamp(1rem, 4vw, 1.35rem)/1 var(--serif);
+  white-space: nowrap;
+  opacity: calc(1 - var(--seal));
+  transform: scale(calc(1 + var(--seal) * 0.35));
+}
+.seal span { opacity: 0.8; margin: 0 0.05em; }
+
+.letter {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 6%;
+  height: 88%;
+  z-index: 2;
+  container-type: inline-size;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(46 45 42 / 0.06), 0 18px 40px -20px rgb(46 45 42 / 0.3);
+  transform: translateY(calc(var(--rise) * -78% + var(--drop) * 78%)) scale(calc(1 + var(--drop) * 0.2));
+}
+.letter::before {
   content: "";
   position: absolute;
-  top: -10px;
-  width: 26px;
-  height: 17px;
-  border: 4px solid #dde2e4;
-  border-radius: 50%;
-  box-shadow: 0 2px 3px rgb(0 0 0 / 0.25);
+  inset: 4.5cqw;
+  border: 1px solid rgb(184 151 90 / 0.45);
+  border-radius: 2px;
+  pointer-events: none;
 }
-.cord-knot::before { right: 12px; transform: rotate(-28deg); }
-.cord-knot::after { left: 12px; transform: rotate(28deg); }
+.letter-inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2.2cqw;
+  padding: 8cqw;
+  text-align: center;
+}
+.letter .kicker { font-size: 2.7cqw; letter-spacing: 0.32em; }
+.letter .names { font-size: 9.2cqw; line-height: 1.05; white-space: nowrap; }
+.letter .vine { width: 34cqw; }
+.letter-date { font: italic 400 4.6cqw/1.2 var(--serif); }
+.letter-date::first-letter { text-transform: uppercase; }
+.letter-place { font-size: 2.5cqw; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
 
 .scroll-hint {
   position: absolute;
@@ -315,7 +255,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .scroll-hint .icon { width: 1.2rem; height: 1.2rem; animation: nudge 1.8s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(5px); } }
 
-/* No motion: the book is simply shown open. */
+/* No motion: the letter is simply shown, already out of its envelope. */
 .reduce-motion .intro { height: 100svh; }
 .reduce-motion .scroll-hint { display: none; }
 

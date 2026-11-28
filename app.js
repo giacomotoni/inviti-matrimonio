@@ -136,41 +136,29 @@
       ${vine()}
     </header>`;
 
-  // The book: scrolling unties the silver cord and opens the velvet cover onto the first page.
+  // The envelope: scrolling breaks the seal, opens the flap, slides the letter out, then drops the envelope away.
   const intro = () => `
     <section class="intro" id="top">
       <div class="intro-stage" id="stage">
-        <div class="book-wrap">
-          <div class="book">
-            <article class="folio">
-              <div class="folio-vine-top" aria-hidden="true"></div>
-              <div class="folio-vine-left" aria-hidden="true"></div>
-              ${quatrefoil("quatrefoil folio-quatrefoil")}
-              <div class="folio-text">
-                <p class="kicker">${esc(T.kicker)}</p>
-                <h1 class="names">
-                  <span class="name">${esc(W.couple.first)}</span>
-                  <span class="amp">&amp;</span>
-                  <span class="name">${esc(W.couple.second)}</span>
-                </h1>
-                ${vine()}
-                <p class="folio-date">${esc(longDate)}</p>
-                <p class="folio-place">${esc(W.place || "")}</p>
-              </div>
-            </article>
-            <div class="cover" aria-hidden="true">
-              <div class="cover-front">
-                <div class="cover-tooling">
-                  ${vine("vine cover-vine")}
-                  <p class="cover-mono">${initials}</p>
-                  <p class="cover-date">${esc(shortDate)}</p>
-                  ${vine("vine cover-vine flip")}
-                </div>
-              </div>
-              <div class="cover-back"></div>
+        <div class="hero-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="env" id="env">
+          <div class="env-back"></div>
+          <article class="letter">
+            <div class="letter-inner">
+              <p class="kicker">${esc(T.kicker)}</p>
+              <h1 class="names">${esc(W.couple.first)} <span class="amp">&amp;</span> ${esc(W.couple.second)}</h1>
+              ${vine()}
+              <p class="letter-date">${esc(longDate)}</p>
+              <p class="letter-place">${esc(W.place || "")}</p>
             </div>
-            <div class="cord" aria-hidden="true"><span class="cord-knot"></span></div>
+          </article>
+          <div class="env-pocket">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 100 L50 56 L100 100" />
+            </svg>
           </div>
+          <div class="env-flap"></div>
+          <div class="seal" aria-hidden="true">${initials}</div>
         </div>
         <p class="scroll-hint" aria-hidden="true">${esc(T.scrollHint)}${icon("down")}</p>
       </div>
@@ -418,14 +406,18 @@
     toast(T.copied);
   };
 
-  // ── Book opening, driven by scroll ──────────────────────────
+  // ── Envelope opening, driven by scroll ──────────────────────
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let introEl, stageEl, ticking = false;
-  const setBook = (p) => {
-    const s = stageEl.style;
-    s.setProperty("--untie", ease(clamp(p / 0.16)).toFixed(4));
-    s.setProperty("--open", ease(clamp((p - 0.12) / 0.62)).toFixed(4));
-    s.setProperty("--hint", (1 - clamp(p / 0.06)).toFixed(3));
+  let introEl, stageEl, envEl, ticking = false;
+  const setEnvelope = (p) => {
+    const flap = ease(clamp(p / 0.24));
+    const s = envEl.style;
+    s.setProperty("--flap", flap.toFixed(4));
+    s.setProperty("--seal", clamp(p / 0.08).toFixed(4));
+    s.setProperty("--rise", ease(clamp((p - 0.2) / 0.34)).toFixed(4));
+    s.setProperty("--drop", ease(clamp((p - 0.58) / 0.34)).toFixed(4));
+    envEl.classList.toggle("open", flap > 0.5);
+    stageEl.style.setProperty("--hint", (1 - clamp(p / 0.06)).toFixed(3));
   };
   const introProgress = () => {
     const r = introEl.getBoundingClientRect();
@@ -437,7 +429,7 @@
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
-      setBook(reduce ? 1 : introProgress());
+      setEnvelope(reduce ? 1 : introProgress());
       const bottom = introEl.getBoundingClientRect().bottom;
       $("#topbar").classList.toggle("shown", reduce || bottom < innerHeight * 0.6);
       $("#topbar").classList.toggle("scrolled", bottom < 80);
@@ -483,6 +475,7 @@
   render();
   introEl = $(".intro");
   stageEl = $("#stage");
+  envEl = $("#env");
   if (reduce) document.documentElement.classList.add("reduce-motion");
   setupReveal();
   setupScrollSpy();
